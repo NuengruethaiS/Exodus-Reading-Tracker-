@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>เส้นทางออกจากอียิปต์ — ตัวติดตามการอ่านพระธรรมอพยพ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a: #FFF6E9;
+    --bg-b: #FFEFF6;
+    --bg-c: #EDF5FF;
+    --card: #FFFFFF;
+    --card-line: #F0E4D8;
+    --ink: #3A2E22;
+    --ink-soft: #8A7B68;
+    --white: #FFFFFF;
+
+    --pink: #FF6FB5;
+    --purple: #8B6BE0;
+    --blue: #3FA9F5;
+    --green: #4ECB8D;
+    --orange: #FF9F45;
+    --yellow: #FFCB3D;
+    --red: #FF6B6B;
+    --teal: #17C3B2;
+
+    --accent: #FF6FB5;
+    --accent2: #8B6BE0;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(circle at 8% 8%, rgba(255,207,89,.35), transparent 32%),
+      radial-gradient(circle at 92% 12%, rgba(139,107,224,.22), transparent 34%),
+      radial-gradient(circle at 88% 88%, rgba(63,169,245,.22), transparent 34%),
+      radial-gradient(circle at 6% 90%, rgba(255,111,181,.22), transparent 32%),
+      linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 45%, var(--bg-c) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Prompt", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3, .display{ font-family:"Mali", cursive; }
+  a, button, input, textarea{ font-family: inherit; }
+  button{ cursor:pointer; }
+  :focus-visible{ outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .wrap{ max-width: 900px; margin: 0 auto; padding: 28px 18px 80px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ text-align:center; padding: 18px 10px 6px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size: 13px; font-weight:600; color: var(--ink-soft);
+    background: var(--white); border: 2px solid var(--card-line);
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h1.display{
+    font-size: clamp(30px, 6vw, 46px); font-weight: 700; margin: 0 0 8px;
+    background: linear-gradient(90deg, var(--pink), var(--accent2) 45%, var(--blue) 75%, var(--teal));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle{ color: var(--ink-soft); font-size: 15.5px; max-width: 540px; margin: 0 auto 26px; }
+
+  /* ---------- Progress dashboard ---------- */
+  .dash{
+    background: var(--card); border: 2px solid var(--card-line); border-radius: 26px;
+    padding: 22px 20px; display:flex; align-items:center; gap: 22px;
+    box-shadow: 0 14px 34px -20px rgba(139,107,224,.45);
+    flex-wrap: wrap; justify-content:center;
+  }
+  .ring-wrap{ position:relative; width:100px; height:100px; flex:0 0 auto; }
+  .ring-wrap svg{ transform: rotate(-90deg); }
+  .ring-label{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring-label .num{ font-size:22px; font-weight:700; color: var(--accent2); font-family:"Mali",cursive; }
+  .ring-label .den{ font-size:10px; color: var(--ink-soft); text-align:center; }
+
+  .dash-stats{ display:flex; gap:22px; flex-wrap:wrap; }
+  .stat{ text-align:left; min-width:96px; }
+  .stat .k{ font-size: 22px; font-weight:700; color: var(--orange); font-family:"Mali",cursive; }
+  .stat .l{ font-size: 12px; color: var(--ink-soft); }
+
+  .dash-actions{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .btn{
+    border-radius: 999px; border: 2px solid var(--card-line); background: var(--white); color: var(--ink);
+    padding: 10px 18px; font-size: 13.5px; font-weight:700;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:hover{ box-shadow: 0 8px 18px -10px rgba(139,107,224,.5); transform: translateY(-1px); }
+  .btn.primary{ background: linear-gradient(90deg, var(--pink), var(--accent2)); color:#fff; border-color:transparent; }
+  .btn.gold{
+    background: linear-gradient(90deg, var(--orange), var(--yellow)); color:#5C3A00; border-color:transparent;
+    animation: pulse-gold 1.6s ease-in-out infinite;
+  }
+  .btn.ghost{ background:transparent; }
+  .btn:disabled{ opacity:.5; cursor:default; transform:none !important; box-shadow:none !important; animation:none !important; }
+
+  @keyframes pulse-gold{
+    0%,100%{ box-shadow: 0 0 0 0 rgba(255,159,69,.45); }
+    50%{ box-shadow: 0 0 0 8px rgba(255,159,69,0); }
+  }
+
+  .round-banner{ max-width:900px; margin: 14px auto 0; text-align:center; }
+
+  /* ---------- Flat chapter grid ---------- */
+  .journey-head{ display:flex; align-items:baseline; justify-content:space-between; margin: 30px 4px 12px; flex-wrap:wrap; gap:6px; }
+  .journey-head h2{ margin:0; font-size:20px; color: var(--ink); }
+  .journey-head .hint{ font-size:12.5px; color: var(--ink-soft); }
+
+  .chapter-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px;
+  }
+  .chip{
+    aspect-ratio: 1; border-radius: 22px; border:none; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    background: var(--chip-bg, var(--pink)); color: var(--chip-text, #fff);
+    font-weight:700; box-shadow: 0 8px 16px -10px rgba(0,0,0,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .chip:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 20px -10px rgba(0,0,0,.32); }
+  .chip .cn{ font-family:"Mali",cursive; font-size: 22px; line-height:1; }
+  .chip .cl{ font-size: 9.5px; opacity:.9; }
+  .chip.unread{ opacity:.55; filter: saturate(.55); }
+  .chip .badge{
+    position:absolute; top:-6px; right:-6px; width:24px; height:24px; border-radius:50%;
+    background:#fff; display:flex; align-items:center; justify-content:center; font-size:14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.25);
+  }
+
+  /* ---------- Modal (shared) ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background: rgba(58,46,34,.5); display:flex; align-items:center; justify-content:center;
+    padding: 20px; z-index: 50; opacity:0; pointer-events:none; transition: opacity .18s ease;
+  }
+  .modal-backdrop.show{ opacity:1; pointer-events:auto; }
+  .modal{
+    background: var(--white); border-radius: 26px; max-width: 430px; width:100%; padding: 26px 24px 22px;
+    position:relative; transform: translateY(10px) scale(.98); transition: transform .18s ease;
+    max-height: 88vh; overflow-y:auto; border: 2px solid var(--card-line);
+  }
+  .modal-backdrop.show .modal{ transform: translateY(0) scale(1); }
+  .modal-close{
+    position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:50%;
+    border:2px solid var(--card-line); background:var(--white); display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+  .modal-eyebrow{ font-size:12.5px; color: var(--ink-soft); margin-bottom:4px; font-weight:600; }
+  .modal h2{ margin: 0 0 10px; font-size: 22px; color: var(--accent2); }
+  .modal p.desc{ font-size:14.5px; color: var(--ink-soft); margin: 0 0 16px; }
+
+  /* Evidence upload */
+  .evidence-zone{
+    border: 2px dashed #D9C9E8; border-radius: 18px; padding: 16px; text-align:center;
+    background: #FBF7FF; margin-bottom: 16px;
+  }
+  .evidence-zone .ez-icon{ font-size: 30px; margin-bottom:6px; }
+  .evidence-zone p{ font-size:13px; color: var(--ink-soft); margin: 4px 0 12px; }
+  .file-btn{
+    display:inline-block; background: linear-gradient(90deg, var(--purple), var(--blue)); color:#fff;
+    padding: 11px 20px; border-radius: 999px; font-weight:700; font-size:13.5px; border:none;
+  }
+  .file-btn input{ display:none; }
+  .evidence-preview{ margin-top:12px; }
+  .evidence-preview img{ max-width: 140px; max-height:140px; border-radius:14px; box-shadow:0 6px 14px -8px rgba(0,0,0,.35); }
+  .verify-status{ margin-top:10px; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .spinner{
+    width:16px; height:16px; border-radius:50%; border:3px solid #E0D4F0; border-top-color: var(--accent2);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .verify-fail{ color:#C0392B; }
+  .verify-ok{ color:#1E8A5F; }
+  .retry-btn{ margin-top:10px; }
+
+  .evidence-done{
+    display:flex; gap:12px; align-items:center; background:#EEFBF3; border:2px solid #BEEBD1;
+    border-radius:16px; padding: 12px 14px; margin-bottom:16px;
+  }
+  .evidence-done img{ width:52px; height:52px; border-radius:12px; object-fit:cover; flex:0 0 auto; }
+  .evidence-done .t{ font-weight:700; font-size:13.5px; color:#1E8A5F; }
+  .evidence-done .s{ font-size:11.5px; color: var(--ink-soft); }
+
+  .undo-btn{ width:100%; margin-top:4px; background:transparent; border:2px solid var(--card-line); border-radius:14px; padding:11px; font-size:13.5px; font-weight:600; color:var(--ink-soft); }
+
+  /* Celebration reveal */
+  .celebrate{
+    display:none; text-align:center; border-radius:20px; padding: 22px 16px; margin-bottom: 4px;
+    background: linear-gradient(180deg,#FFF6E0,#FFF0F8); border: 2px solid #FFE1B8; position:relative; overflow:hidden;
+  }
+  .celebrate.show{ display:block; }
+  .celebrate .praise{ font-family:"Mali",cursive; font-size: 24px; font-weight:700; color:#E0570F; margin-bottom:10px; }
+  .celebrate .reward-emoji{ font-size: 42px; display:block; margin-bottom:4px; }
+  .celebrate .reward-title{ font-weight:700; font-size:14.5px; color:#7A5A00; margin-bottom:14px; }
+  .celebrate .next-box{
+    background: rgba(255,255,255,.7); border-radius:14px; padding: 12px 14px; text-align:left;
+    display:flex; gap:10px; align-items:flex-start; font-size:13px; color:#4B3B2A;
+  }
+  .celebrate .next-box .ne{ font-size:18px; flex:0 0 auto; }
+  .particle{ position:absolute; top:50%; left:50%; font-size:18px; pointer-events:none; will-change: transform, opacity; }
+
+  /* ---------- Collection modal ---------- */
+  #collection-modal .modal{ max-width: 560px; }
+  .collect-progress{
+    display:flex; align-items:center; gap:12px; background:#FFF3E0; border:2px solid #FFE1B8; border-radius:16px;
+    padding: 12px 14px; margin-bottom:16px;
+  }
+  .collect-progress .cp-num{ font-family:"Mali",cursive; font-size:22px; font-weight:700; color:#E0570F; }
+  .collect-progress .cp-text{ font-size:12.5px; color:#7A5A00; }
+  .collect-progress.full{ background: linear-gradient(90deg,#FFE8B0,#FFD1E6); border-color:#FFC46B; }
+  .collect-progress.full .cp-text{ font-weight:700; }
+  .collection-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(58px,1fr)); gap:10px; }
+  .cgrid-item{
+    aspect-ratio:1; border-radius:14px; background: #F3EEFB; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:19px; color: var(--ink-soft); border:2px solid var(--card-line);
+  }
+  .cgrid-item.read{ background: linear-gradient(160deg,#FFF6E0,#FBEFFB); border-color:#FFCB3D; }
+  .cgrid-item .cn{ font-size:9px; margin-top:2px; }
+
+  /* ---------- Round-complete modal ---------- */
+  #round-modal .modal{ max-width: 440px; text-align:center; }
+  .round-hero-emoji{ font-size:48px; margin-bottom:6px; }
+  .round-title{ font-family:"Mali",cursive; font-size:22px; font-weight:700; color:var(--accent2); margin-bottom:6px; }
+  .round-sub{ font-size:13.5px; color:var(--ink-soft); margin-bottom:18px; }
+  .draw-stage{
+    background: linear-gradient(180deg,#FFF6E0,#FBF1D9); border:2px dashed #FFCB3D;
+    border-radius:18px; padding: 26px 16px; margin-bottom:18px; min-height:110px;
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .draw-text{ font-size:15.5px; font-weight:700; color:#7A5A00; }
+  .draw-text.cycling{ opacity:.75; }
+  .draw-placeholder{ font-size:13.5px; color:var(--ink-soft); }
+  .btn.wide{ width:100%; padding:14px; font-size:15px; border-radius:16px; }
+
+  /* ---------- History modal ---------- */
+  #history-modal .modal{ max-width: 480px; }
+  .history-empty{ text-align:center; color:var(--ink-soft); font-size:13.5px; padding: 18px 0; }
+  .history-item{ display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--card-line); }
+  .history-item:last-child{ border-bottom:none; }
+  .history-round{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%; background: linear-gradient(135deg,var(--orange),var(--yellow)); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; font-family:"Mali",cursive;
+  }
+  .history-text{ font-size:13.5px; }
+  .history-text .d{ font-size:11px; color:var(--ink-soft); }
+
+  /* ---------- Settings modal ---------- */
+  #settings-modal .modal{ max-width: 520px; text-align:left; }
+  .settings-warn{ background:#FFF3E0; border:2px solid #FFE1B8; border-radius:14px; padding:10px 12px; font-size:12.5px; color:#8A5A1A; margin-bottom:16px; }
+  .settings-field{ margin-bottom:14px; }
+  .settings-field label{ display:block; font-size:13px; font-weight:700; margin-bottom:5px; color:var(--ink); }
+  .settings-field textarea{
+    width:100%; min-height:64px; border-radius:12px; border:2px solid var(--card-line);
+    padding:8px 10px; font-family:inherit; font-size:13px; resize:vertical; background:var(--white); color:var(--ink);
+  }
+  .settings-hint{ font-size:11px; color:var(--ink-soft); margin-top:3px; }
+  .settings-actions{ display:flex; gap:10px; margin-top:6px; }
+
+  footer.page-footer{ text-align:center; margin-top: 40px; color: var(--ink-soft); font-size:12.5px; }
+  footer.page-footer button{ background:none; border:none; text-decoration:underline; color:var(--ink-soft); font-size:12.5px; padding:0; margin: 0 6px; }
+
+  @media (max-width: 520px){
+    .dash{ flex-direction:column; align-items:stretch; text-align:center; }
+    .dash-stats{ justify-content:center; }
+    .dash-actions{ margin-left:0; justify-content:center; width:100%; }
+    .chapter-grid{ grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .chip, .btn, .modal, .modal-backdrop{ transition:none !important; }
+    .btn.gold{ animation:none !important; }
+    .spinner{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">📜 ตัวติดตามการอ่านพระคัมภีร์</div>
+    <h1 class="display">เส้นทางออกจากอียิปต์</h1>
+    <p class="subtitle">อ่านพระธรรมอพยพให้ครบทั้ง 40 บท แนบรูปหลักฐานตอนอ่านจบแต่ละบท เก็บของสะสม และลุ้นสุ่มรางวัลพิเศษเมื่ออ่านครบรอบ!</p>
+  </div>
+
+  <div class="dash">
+    <div class="ring-wrap">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="43" fill="none" stroke="#F3E9FB" stroke-width="10"/>
+        <circle id="ring-fg" cx="50" cy="50" r="43" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270"/>
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF6FB5"/>
+            <stop offset="100%" stop-color="#8B6BE0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="ring-label"><span class="num" id="ring-num">0</span><span class="den">จาก 40 บท<br/>(รอบนี้)</span></div>
+    </div>
+    <div class="dash-stats">
+      <div class="stat"><div class="k" id="stat-round">1</div><div class="l">รอบที่กำลังอ่าน</div></div>
+      <div class="stat"><div class="k" id="stat-collected">0/40</div><div class="l">ของสะสมทั้งหมด</div></div>
+      <div class="stat"><div class="k" id="stat-done-rounds">0</div><div class="l">อ่านจบไปแล้ว (รอบ)</div></div>
+    </div>
+    <div class="dash-actions">
+      <button class="btn" id="open-history">🏅 ห้องเกียรติยศ</button>
+      <button class="btn primary" id="open-collection">🎒 ของสะสม</button>
+    </div>
+  </div>
+
+  <div class="round-banner" id="round-banner" style="display:none;">
+    <button class="btn gold" id="claim-banner-btn">🎁 คุณอ่านครบรอบแล้ว! แตะเพื่อสุ่มรางวัล</button>
+  </div>
+
+  <div class="journey-head">
+    <h2>📖 40 บท พระธรรมอพยพ</h2>
+    <span class="hint">แตะที่บทเพื่อแนบหลักฐานและทำเครื่องหมายว่าอ่านแล้ว</span>
+  </div>
+  <div class="chapter-grid" id="chapter-grid"></div>
+
+  <footer class="page-footer">
+    ความคืบหน้าของแต่ละคนบันทึกไว้ในอุปกรณ์นี้เท่านั้น<br/>
+    <button id="reset-btn">ล้างข้อมูลทั้งหมดและเริ่มใหม่</button>
+    ·
+    <button id="open-settings">⚙️ ตั้งค่ารางวัล (สำหรับครูผู้ติว)</button>
+  </footer>
+</div>
+
+<!-- Chapter modal -->
+<div class="modal-backdrop" id="chapter-backdrop">
+  <div class="modal">
+    <button class="modal-close" id="chapter-close" aria-label="ปิด">✕</button>
+    <div class="modal-eyebrow" id="modal-chip-label">บทที่ 1</div>
+    <h2 id="modal-title">อพยพ 1</h2>
+    <p class="desc" id="modal-desc"></p>
+
+    <!-- Unread: upload evidence -->
+    <div id="evidence-zone" class="evidence-zone">
+      <div class="ez-icon">📎</div>
+      <p>แนบรูปหลักฐานตอนอ่านจบบทนี้ เช่น ภาพขณะอ่าน ภาพหน้าที่อ่าน หรือสมุดสรุป</p>
+      <label class="file-btn">เลือกรูปภาพ<input type="file" accept="image/*" id="evidence-input"/></label>
+      <div class="evidence-preview" id="evidence-preview" style="display:none;"><img id="evidence-preview-img" src="" alt=""/></div>
+      <div class="verify-status" id="verify-status" style="display:none;"></div>
+    </div>
+
+    <!-- Already read -->
+    <div id="evidence-done" class="evidence-done" style="display:none;">
+      <img id="evidence-done-img" src="" alt=""/>
+      <div><div class="t">✅ อ่านและยืนยันแล้ว</div><div class="s" id="evidence-done-sub">หลักฐานผ่านการตรวจสอบ</div></div>
+    </div>
+
+    <!-- Celebration (shown right after successful verification) -->
+    <div class="celebrate" id="celebrate">
+      <div class="praise" id="praise-text">ยอดเยี่ยมมาก! 🎉</div>
+      <span class="reward-emoji" id="reward-emoji">🌱</span>
+      <div class="reward-title" id="reward-title">ได้ของสะสม: เมล็ดพันธุ์แห่งความหวัง</div>
+      <div class="next-box"><span class="ne">🎯</span><span id="next-challenge-text">ชาเลนจ์บทต่อไป (อพยพ 2): ...</span></div>
+    </div>
+
+    <button class="undo-btn" id="undo-btn" style="display:none;">ยกเลิกการทำเครื่องหมายบทนี้</button>
+  </div>
+</div>
+
+<!-- Collection modal -->
+<div class="modal-backdrop" id="collection-modal">
+  <div class="modal">
+    <button class="modal-close" id="collection-close" aria-label="ปิด">✕</button>
+    <div class="modal-eyebrow">กระเป๋าของสะสม</div>
+    <h2>สิ่งที่เก็บได้ระหว่างทาง</h2>
+    <div class="collect-progress" id="collect-progress">
+      <div class="cp-num" id="cp-num">0/40</div>
+      <div class="cp-text" id="cp-text">เก็บของสะสมให้ครบ 40 ชิ้น เพื่อนำไปแลกรางวัลพิเศษจากครูผู้ติวได้เลย!</div>
+    </div>
+    <div class="collection-grid" id="collection-grid"></div>
+  </div>
+</div>
+
+<!-- Round complete modal -->
+<div class="modal-backdrop" id="round-modal">
+  <div class="modal">
+    <button class="modal-close" id="round-close" aria-label="ปิด">✕</button>
+    <div class="round-hero-emoji">🎉</div>
+    <div class="round-title" id="round-title">เดินทางครบรอบที่ 1 แล้ว!</div>
+    <div class="round-sub">คุณอ่านพระธรรมอพยพครบทั้ง 40 บทในรอบนี้แล้ว พร้อมสุ่มรางวัลหรือยัง?</div>
+    <div class="draw-stage" id="draw-stage">
+      <div class="draw-placeholder" id="draw-placeholder">🎁 แตะปุ่มด้านล่างเพื่อสุ่มรางวัล</div>
+    </div>
+    <button class="btn primary wide" id="draw-btn">🎁 สุ่มรางวัล</button>
+    <button class="btn gold wide" id="claim-round-btn" style="display:none; margin-top:10px;">✅ เก็บรางวัลนี้ไว้ แล้วเริ่มรอบใหม่</button>
+  </div>
+</div>
+
+<!-- History modal -->
+<div class="modal-backdrop" id="history-modal">
+  <div class="modal">
+    <button class="modal-close" id="history-close" aria-label="ปิด">✕</button>
+    <div class="modal-eyebrow">ห้องเกียรติยศ</div>
+    <h2>รอบที่อ่านจบ &amp; รางวัลที่ได้รับ</h2>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- Settings modal (teacher) -->
+<div class="modal-backdrop" id="settings-modal">
+  <div class="modal">
+    <button class="modal-close" id="settings-close" aria-label="ปิด">✕</button>
+    <div class="modal-eyebrow">สำหรับครูผู้ติว</div>
+    <h2>ตั้งค่ารางวัลแต่ละรอบ</h2>
+    <div class="settings-warn">⚠️ การตั้งค่านี้จะถูกบันทึกแบบสาธารณะ และมีผลกับ<strong>ทุกคน</strong>ที่เปิดลิงก์นี้ ส่วนความคืบหน้าและรูปหลักฐานของแต่ละคนยังคงเป็นส่วนตัวตามอุปกรณ์ของตนเองเสมอ</div>
+    <div id="settings-fields"></div>
+    <div class="settings-actions">
+      <button class="btn primary" id="settings-save">บันทึกรางวัล</button>
+      <button class="btn ghost" id="settings-cancel">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PROGRESS_KEY = "exodus-40-tracker-progress-v3";
+  var LEGACY_KEY_V2 = "exodus-40-tracker-progress-v2";
+  var LEGACY_KEY_V1 = "exodus-40-tracker-progress";
+  var REWARDS_KEY = "exodus-40-tracker-reward-config";
+
+  var PALETTE = [
+    { bg:"#FF6B6B", text:"#fff" },
+    { bg:"#FF9F45", text:"#fff" },
+    { bg:"#FFCB3D", text:"#5C4400" },
+    { bg:"#4ECB8D", text:"#fff" },
+    { bg:"#3FA9F5", text:"#fff" },
+    { bg:"#8B6BE0", text:"#fff" },
+    { bg:"#FF6FB5", text:"#fff" },
+    { bg:"#17C3B2", text:"#fff" },
+    { bg:"#FF8FA3", text:"#fff" },
+    { bg:"#5B8DEF", text:"#fff" }
+  ];
+
+  var chapters = [
+    [1,"ชนชาติที่เพิ่มพูน","ชาวอิสราเอลในอียิปต์ทวีจำนวนขึ้นมากมาย แม้ต้องเผชิญการกดขี่","🌱","เมล็ดพันธุ์แห่งความหวัง"],
+    [2,"ทารกในตะกร้า","โมเสสถูกซ่อนในตะกร้าริมแม่น้ำไนล์ และได้รับการช่วยชีวิตอย่างน่าอัศจรรย์","🧺","ผู้ถูกฉุดขึ้นจากน้ำ"],
+    [3,"พุ่มไม้ที่ลุกไหม้","พระเจ้าทรงเรียกโมเสสจากพุ่มไม้ไฟที่ไม่มอดไหม้","🔥","ไฟที่ไม่เคยดับ"],
+    [4,"หมายสำคัญในมือ","พระเจ้าประทานหมายสำคัญแก่โมเสสเพื่อยืนยันการทรงเรียก","🐍","ไม้เท้าแห่งฤทธิ์อำนาจ"],
+    [5,"อิฐโดยไม่มีฟาง","ฟาโรห์เพิ่มภาระงานหนักแก่ชนชาติอิสราเอล","🧱","ผู้ไม่ย่อท้อ"],
+    [6,"พระสัญญาที่ยังไม่ลืม","พระเจ้าทรงย้ำพันธสัญญาที่มีต่อบรรพบุรุษอีกครั้ง","📜","ผู้ทรงจดจำคำสัญญา"],
+    [7,"งูจากไม้เท้า","หมายสำคัญแรกต่อหน้าฟาโรห์ และแม่น้ำไนล์กลายเป็นเลือด","🩸","สายน้ำที่เปลี่ยนไป"],
+    [8,"กบและฝูงแมลง","ภัยพิบัติกบ เหลือบ และแมลงวันปกคลุมแผ่นดินอียิปต์","🐸","ผู้อดทนท่ามกลางความวุ่นวาย"],
+    [9,"สัตว์ป่วยและฝีร้าย","ภัยพิบัติสัตว์เลี้ยงล้มตายและฝีร้ายเกิดกับชาวอียิปต์","🐄","ผู้ยืนหยัดในความเชื่อ"],
+    [10,"ตั๊กแตนและความมืด","ภัยพิบัติตั๊กแตนกินพืชผลและความมืดปกคลุมแผ่นดิน","🌑","แสงสว่างท่ามกลางความมืด"],
+    [11,"คำเตือนครั้งสุดท้าย","พระเจ้าทรงเตือนถึงภัยพิบัติครั้งสุดท้ายที่จะเกิดกับอียิปต์","⚠️","ผู้ฟังคำเตือนด้วยใจนอบน้อม"],
+    [12,"คืนแห่งปัสกา","พิธีปัสกาครั้งแรก และการเริ่มต้นออกจากอียิปต์","🐑","ผู้ได้รับการปกป้อง"],
+    [13,"เสาเมฆเสาไฟ","การถวายบุตรหัวปี และพระเจ้าทรงนำทางด้วยเสาเมฆเสาไฟ","☁️","ผู้เดินตามการทรงนำ"],
+    [14,"ทะเลแดงแหวกออก","พระเจ้าทรงช่วยกู้ชนชาติอิสราเอลผ่านทะเลแดง","🌊","ผู้เดินบนทางที่ไม่มีใครคาดคิด"],
+    [15,"เพลงแห่งชัยชนะ","โมเสสและมิเรียมร้องเพลงสรรเสริญ และพบน้ำขมที่มาราห์","🎵","เสียงเพลงแห่งการปลดปล่อย"],
+    [16,"มานาจากฟ้า","พระเจ้าประทานมานาและนกคุ่มเลี้ยงดูประชากรในถิ่นทุรกันดาร","🍞","อาหารประจำวันจากฟ้า"],
+    [17,"น้ำจากศิลา","พระเจ้าประทานน้ำจากศิลา และช่วยกู้ในการสู้รบกับอามาเลข","💧","สายน้ำจากก้อนหิน"],
+    [18,"คำแนะนำจากเยโธร","พ่อตาของโมเสสแนะนำให้ตั้งผู้ช่วยปกครองประชาชน","🤝","ผู้รู้จักรับฟัง"],
+    [19,"มาถึงภูเขาซีนาย","ชนชาติอิสราเอลมาถึงภูเขาซีนายเพื่อพบพระเจ้า","⛰️","ผู้มาถึงจุดนัดพบ"],
+    [20,"บัญญัติสิบประการ","พระเจ้าประทานบัญญัติสิบประการแก่ชนชาติอิสราเอล","📖","ผู้รับกฎแห่งชีวิต"],
+    [21,"กฎแห่งความยุติธรรม (1)","กฎหมายเกี่ยวกับทาสและความรับผิดชอบต่อการทำร้ายผู้อื่น","⚖️","ผู้รักความเป็นธรรม"],
+    [22,"กฎแห่งความยุติธรรม (2)","กฎหมายเกี่ยวกับทรัพย์สินและความรับผิดชอบต่อสังคม","⚖️","ผู้รักษาความถูกต้อง"],
+    [23,"กฎแห่งความเมตตา","กฎหมายเกี่ยวกับความยุติธรรมและเทศกาลประจำปี","❤️","ผู้มีใจเมตตา"],
+    [24,"พันธสัญญาที่ยืนยัน","ประชาชนยอมรับพันธสัญญา และโมเสสขึ้นไปบนภูเขา","🤲","ผู้ยืนยันคำสัญญา"],
+    [25,"หีบพันธสัญญา","พระเจ้าประทานแบบแปลนหีบพันธสัญญาและเครื่องใช้ศักดิ์สิทธิ์","📦","ผู้สร้างที่ประทับศักดิ์สิทธิ์"],
+    [26,"ม่านและผ้าคลุมพลับพลา","แบบแปลนม่านและโครงสร้างของพลับพลา","🧵","ช่างฝีมือแห่งความประณีต"],
+    [27,"แท่นบูชาและลานพลับพลา","แบบแปลนแท่นบูชาและลานรอบพลับพลา","🕯️","ผู้เตรียมที่นมัสการ"],
+    [28,"เครื่องแต่งกายปุโรหิต","แบบแปลนเสื้อผ้าสำหรับอาโรนและปุโรหิต","👑","ผู้ประดับด้วยเกียรติ"],
+    [29,"การชำระปุโรหิต","พิธีสถาปนาอาโรนและบุตรชายให้เป็นปุโรหิต","🙏","ผู้ได้รับการชำระ"],
+    [30,"เครื่องหอมและอ่างชำระ","แบบแปลนแท่นเผาเครื่องหอมและอ่างชำระ","🌸","กลิ่นหอมแห่งการนมัสการ"],
+    [31,"ช่างฝีมือที่พระเจ้าทรงเลือก","พระเจ้าทรงเลือกเบซาเลลและโอโฮลีอับ และตรัสเรื่องวันสะบาโต","🔨","ผู้ได้รับของประทานพิเศษ"],
+    [32,"ลูกวัวทองคำ","ประชาชนหล่อรูปลูกวัวทองคำขณะโมเสสอยู่บนภูเขา","💔","ผู้เรียนรู้จากความผิดพลาด"],
+    [33,"พระสิริของพระเจ้า","โมเสสทูลขอให้พระเจ้าทรงสถิตอยู่ท่ามกลางประชากร","✨","ผู้ปรารถนาพระสิริ"],
+    [34,"แผ่นศิลาใหม่","พระเจ้าทรงสลักบัญญัติใหม่และทรงยืนยันพันธสัญญาอีกครั้ง","🗿","ผู้ได้รับโอกาสใหม่"],
+    [35,"ของถวายด้วยใจยินดี","ประชาชนนำของถวายมาด้วยใจยินดีเพื่อสร้างพลับพลา","💝","ผู้ให้ด้วยใจกว้างขวาง"],
+    [36,"เริ่มลงมือสร้าง","ช่างฝีมือเริ่มก่อสร้างพลับพลาตามแบบที่ทรงบัญชา","🛠️","ผู้ลงมือทำด้วยความตั้งใจ"],
+    [37,"หีบ โต๊ะ และคันประทีป","การสร้างเครื่องใช้ศักดิ์สิทธิ์ภายในพลับพลา","🕎","ผู้สร้างด้วยความประณีต"],
+    [38,"แท่นบูชาและลานสำเร็จ","การสร้างแท่นบูชาและลานรอบพลับพลาเสร็จสมบูรณ์","🏗️","ผู้ทำงานจนสำเร็จ"],
+    [39,"เครื่องแต่งกายปุโรหิตสำเร็จ","เสื้อผ้าสำหรับปุโรหิตสร้างเสร็จตามแบบที่ทรงบัญชา","🧥","ผู้ทำตามแบบอย่างครบถ้วน"],
+    [40,"พระสิริเต็มพลับพลา","พลับพลาสร้างเสร็จสมบูรณ์ และพระสิริของพระเจ้าเต็มพลับพลา","🌟","ผู้เดินทางจนถึงจุดหมาย"]
+  ].map(function(c){ return { n:c[0], title:c[1], desc:c[2], emoji:c[3], reward:c[4] }; });
+
+  var CHALLENGES = [
+    "อ่านออกเสียงให้คนในบ้านฟังอย่างน้อย 1 คน",
+    "อ่านแล้วเล่าเรื่องย่อให้เพื่อนฟังภายใน 1 นาที",
+    "อ่านแล้ววาดภาพเหตุการณ์ที่ประทับใจที่สุดในบทนี้",
+    "อ่านโดยใช้เสียงที่แตกต่างกันสำหรับแต่ละตัวละคร",
+    "อ่านแล้วเลือกคำ 1 คำที่ชอบที่สุดในบทนี้ พร้อมบอกเหตุผล",
+    "อ่านให้ตุ๊กตาหรือสัตว์เลี้ยงตัวโปรดฟัง",
+    "อ่านแล้วลองแสดงท่าทางประกอบเหตุการณ์สำคัญ 1 ฉาก",
+    "อ่านแล้วจดคำถาม 1 ข้อที่อยากถามครูเกี่ยวกับบทนี้",
+    "อ่านแล้วลองแต่งทำนองสั้น ๆ เกี่ยวกับเนื้อเรื่อง",
+    "อ่านขณะนั่งในมุมที่ไม่เคยอ่านหนังสือมาก่อน",
+    "อ่านแล้วบอกว่าถ้าเป็นเราจะรู้สึกอย่างไรในสถานการณ์นั้น",
+    "อ่านแล้วสรุปบทนี้ให้เหลือเพียงประโยคเดียว",
+    "อ่านให้เพื่อนในกลุ่มติวฟังคนละครึ่งบท",
+    "อ่านแล้วนับดูว่ามีชื่อคนหรือสถานที่กี่ชื่อในบทนี้",
+    "อ่านก่อนนอน แล้วอธิษฐานขอบคุณพระเจ้า 1 ประโยค",
+    "อ่านแล้วเล่าให้ครอบครัวฟังตอนมื้ออาหาร",
+    "จับเวลาตอนอ่าน แล้วลองอ่านให้เร็วขึ้นในรอบหน้า",
+    "อ่านแล้วผลัดกันถามตอบกับเพื่อน 3 คำถามจากบทนี้",
+    "อ่านออกเสียงเหมือนกำลังเล่านิทานให้น้องฟัง",
+    "อ่านแล้วลองเปรียบเทียบว่าเหตุการณ์นี้คล้ายเรื่องอะไรในชีวิตประจำวัน"
+  ];
+
+  var PRAISE = ["ยอดเยี่ยมมาก! 🎉","เก่งสุด ๆ! 🌟","สุดยอดไปเลย! 🙌","ทำได้ดีมาก! 👏","เยี่ยมมาก นักอ่านตัวจริง! 📖","ปังมาก! ✨","ภูมิใจในตัวเธอมาก! 💪","สุดเจ๋ง! 🔥","เก่งจัง! 💫","ไชโย! อ่านจบแล้ว! 🎊"];
+
+  var DEFAULT_REWARDS = {
+    "1": ["สติกเกอร์ดาวทองคำสุดพิเศษ 1 ดวง","บัตรคำชมจากครูผู้ติว 1 ใบ","ได้เลือกเพลงนมัสการเปิดก่อนเริ่มคาบติวครั้งหน้า","ได้นั่งแถวหน้าสุดในคาบติวครั้งถัดไป","ขนมพิเศษ 1 ชิ้นจากครูผู้ติว","ใบประกาศ \"นักอ่านมือใหม่แห่งอพยพ\""],
+    "2": ["ได้เป็นผู้ช่วยครูแจกอุปกรณ์ในคาบถัดไป","เลือกเกมกลุ่มที่จะเล่นในคาบถัดไป","บัตรของว่างพิเศษ 1 ใบ","ได้ตั้งคำถามให้เพื่อน ๆ ตอบ 1 ข้อในคาบถัดไป","สติกเกอร์ชุดพิเศษลาย \"ทะเลแดง\"","ใบประกาศ \"นักเดินทางผู้มุ่งมั่น\""],
+    "3": ["ได้เลือกหัวข้อกิจกรรมสนุกในคาบถัดไป","รางวัลเซอร์ไพรส์จากครูผู้ติว","ได้ถ่ายรูปคู่ครูติดบอร์ดเกียรติยศประจำห้อง","ใบประกาศ \"ผู้เชี่ยวชาญพระธรรมอพยพ 3 รอบ\"","จับของรางวัลจากกล่องสุ่มพิเศษของครู"],
+    "4": ["ได้รับตำแหน่งหัวหน้าทีมในกิจกรรมกลุ่มถัดไป","ใบประกาศ \"ผู้พิชิตถิ่นทุรกันดาร\"","รางวัลชิ้นใหญ่จากครูผู้ติว (เซอร์ไพรส์!)","ได้พักพิเศษเพิ่ม 5 นาทีในคาบถัดไป"],
+    "5": ["ใบประกาศเกียรติคุณระดับตำนาน \"ผู้พิชิตพระธรรมอพยพ\"","รางวัลใหญ่พิเศษจากครูผู้ติว","ได้เป็นพิธีกรเปิดคาบติวครั้งหน้า","ชื่อถูกจารึกบนบอร์ดเกียรติยศประจำห้องเรียน"],
+    "legend": ["ตรา \"ผู้ไม่หยุดเดินทาง\" พร้อมรางวัลลับจากครูผู้ติว","สิทธิพิเศษเลือกกิจกรรมได้ 1 ครั้งในเดือนนี้","ใบประกาศระดับตำนานพร้อมของรางวัลสุดเซอร์ไพรส์"]
+  };
+  var REWARD_TIER_LABELS = { "1":"รอบที่ 1", "2":"รอบที่ 2", "3":"รอบที่ 3", "4":"รอบที่ 4", "5":"รอบที่ 5", "legend":"รอบที่ 6 ขึ้นไป (ตำนาน)" };
+
+  function tierForRound(n){ return n <= 5 ? String(n) : "legend"; }
+  function paletteFor(n){ return PALETTE[(n-1) % PALETTE.length]; }
+
+  var state = { currentRound: 1, currentRoundRead: {}, everRead: {}, evidence: {}, roundsCompleted: 0, history: [] };
+  var rewardConfig = null;
+  var activeChapter = null;
+  var pendingEvidenceDataUrl = null;
+  var pendingReward = null;
+
+  function saveState(){
+    try{ window.storage.set(PROGRESS_KEY, JSON.stringify(state), false); }
+    catch(e){ console.error("Save failed", e); }
+  }
+
+  function normalizeState(){
+    if (!state.currentRoundRead) state.currentRoundRead = {};
+    if (!state.everRead) state.everRead = {};
+    if (!state.evidence) state.evidence = {};
+    if (!state.history) state.history = [];
+    if (typeof state.currentRound !== "number") state.currentRound = 1;
+    if (typeof state.roundsCompleted !== "number") state.roundsCompleted = 0;
+  }
+
+  function loadState(){
+    window.storage.get(PROGRESS_KEY, false).then(function(res){
+      if (res && res.value){
+        try{ var parsed = JSON.parse(res.value); if (parsed) state = Object.assign(state, parsed); }catch(e){}
+        normalizeState();
+        afterLoad();
+      } else {
+        migrateLegacy();
+      }
+    }).catch(function(){ migrateLegacy(); });
+  }
+
+  function migrateLegacy(){
+    window.storage.get(LEGACY_KEY_V2, false).then(function(res){
+      if (res && res.value){
+        try{
+          var old = JSON.parse(res.value);
+          if (old){
+            state.currentRound = old.currentRound || 1;
+            state.currentRoundRead = old.currentRoundRead || {};
+            state.everRead = old.everRead || {};
+            state.roundsCompleted = old.roundsCompleted || 0;
+            state.history = old.history || [];
+          }
+        }catch(e){}
+        normalizeState(); afterLoad();
+      } else {
+        window.storage.get(LEGACY_KEY_V1, false).then(function(legacy){
+          if (legacy && legacy.value){
+            try{
+              var v1 = JSON.parse(legacy.value);
+              if (v1 && v1.read){ state.currentRoundRead = v1.read; state.everRead = Object.assign({}, v1.read); }
+            }catch(e){}
+          }
+          normalizeState(); afterLoad();
+        }).catch(function(){ normalizeState(); afterLoad(); });
+      }
+    }).catch(function(){ normalizeState(); afterLoad(); });
+  }
+
+  function loadRewardConfig(){
+    window.storage.get(REWARDS_KEY, true).then(function(res){
+      if (res && res.value){ try{ rewardConfig = JSON.parse(res.value); }catch(e){ rewardConfig = null; } }
+      if (!rewardConfig) rewardConfig = JSON.parse(JSON.stringify(DEFAULT_REWARDS));
+    }).catch(function(){ rewardConfig = JSON.parse(JSON.stringify(DEFAULT_REWARDS)); });
+  }
+
+  function afterLoad(){ render(); }
+
+  function currentRoundCount(){
+    var c=0; for (var k in state.currentRoundRead){ if (state.currentRoundRead[k]) c++; } return c;
+  }
+  function everReadCount(){
+    var c=0; for (var k in state.everRead){ if (state.everRead[k]) c++; } return c;
+  }
+  function isRoundFullyRead(){
+    for (var n=1;n<=40;n++){ if (!state.currentRoundRead[n]) return false; } return true;
+  }
+  function hasPendingRoundClaim(){
+    if (!isRoundFullyRead()) return false;
+    for (var i=0;i<state.history.length;i++){ if (state.history[i].round === state.currentRound) return false; }
+    return true;
+  }
+
+  var gridEl = document.getElementById("chapter-grid");
+
+  function buildGrid(){
+    gridEl.innerHTML = "";
+    chapters.forEach(function(ch){
+      var pal = paletteFor(ch.n);
+      var isRead = !!state.currentRoundRead[ch.n];
+      var btn = document.createElement("button");
+      btn.className = "chip" + (isRead ? "" : " unread");
+      btn.style.setProperty("--chip-bg", pal.bg);
+      btn.style.setProperty("--chip-text", pal.text);
+      btn.setAttribute("aria-label", "อพยพ " + ch.n + (isRead ? " อ่านแล้ว" : " ยังไม่อ่าน"));
+      btn.innerHTML =
+        '<span class="cn">' + ch.n + '</span><span class="cl">' + ch.emoji + '</span>' +
+        (isRead ? '<span class="badge">✅</span>' : "");
+      btn.addEventListener("click", function(){ openChapter(ch.n); });
+      gridEl.appendChild(btn);
+    });
+  }
+
+  function updateDashboard(){
+    var read = currentRoundCount();
+    var pct = read/40;
+    var circumference = 270;
+    document.getElementById("ring-fg").style.strokeDashoffset = String(circumference*(1-pct));
+    document.getElementById("ring-num").textContent = read;
+    document.getElementById("stat-round").textContent = state.currentRound;
+    document.getElementById("stat-collected").textContent = everReadCount() + "/40";
+    document.getElementById("stat-done-rounds").textContent = state.roundsCompleted;
+    document.getElementById("round-banner").style.display = hasPendingRoundClaim() ? "block" : "none";
+  }
+
+  function render(){ buildGrid(); updateDashboard(); }
+
+  /* ---------- Image resize helper ---------- */
+  function resizeImageFile(file, maxDim, quality){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(e){
+        var img = new Image();
+        img.onload = function(){
+          var w = img.width, h = img.height;
+          var scale = Math.min(1, maxDim / Math.max(w,h));
+          var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, cw, ch);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = function(){ reject(new Error("อ่านไฟล์ภาพไม่สำเร็จ")); };
+        img.src = e.target.result;
+      };
+      reader.onerror = function(){ reject(new Error("อ่านไฟล์ไม่สำเร็จ")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- Chapter modal ---------- */
+  var chapterBackdrop = document.getElementById("chapter-backdrop");
+  var modalTitle = document.getElementById("modal-title");
+  var modalDesc = document.getElementById("modal-desc");
+  var modalChipLabel = document.getElementById("modal-chip-label");
+  var evidenceZone = document.getElementById("evidence-zone");
+  var evidenceInput = document.getElementById("evidence-input");
+  var evidencePreview = document.getElementById("evidence-preview");
+  var evidencePreviewImg = document.getElementById("evidence-preview-img");
+  var verifyStatus = document.getElementById("verify-status");
+  var evidenceDone = document.getElementById("evidence-done");
+  var evidenceDoneImg = document.getElementById("evidence-done-img");
+  var evidenceDoneSub = document.getElementById("evidence-done-sub");
+  var celebrate = document.getElementById("celebrate");
+  var praiseText = document.getElementById("praise-text");
+  var rewardEmoji = document.getElementById("reward-emoji");
+  var rewardTitle = document.getElementById("reward-title");
+  var nextChallengeText = document.getElementById("next-challenge-text");
+  var undoBtn = document.getElementById("undo-btn");
+
+  function resetChapterModalUI(){
+    evidenceZone.style.display = "none";
+    evidencePreview.style.display = "none";
+    verifyStatus.style.display = "none";
+    verifyStatus.className = "verify-status";
+    evidenceDone.style.display = "none";
+    celebrate.classList.remove("show");
+    undoBtn.style.display = "none";
+    evidenceInput.value = "";
+    pendingEvidenceDataUrl = null;
+  }
+
+  function openChapter(n){
+    activeChapter = n;
+    var ch = chapters[n-1];
+    var pal = paletteFor(n);
+    modalChipLabel.textContent = "บทที่ " + n + "  " + ch.emoji;
+    modalTitle.textContent = "อพยพ " + n + " · " + ch.title;
+    modalDesc.textContent = ch.desc;
+    resetChapterModalUI();
+
+    var isRead = !!state.currentRoundRead[n];
+    if (isRead){
+      evidenceDone.style.display = "flex";
+      var ev = state.evidence[n];
+      evidenceDoneImg.style.display = ev ? "block" : "none";
+      if (ev) evidenceDoneImg.src = ev;
+      evidenceDoneSub.textContent = "ของสะสม: " + ch.reward;
+      undoBtn.style.display = "block";
+    } else {
+      evidenceZone.style.display = "block";
+    }
+    chapterBackdrop.classList.add("show");
+  }
+  function closeChapter(){ chapterBackdrop.classList.remove("show"); activeChapter = null; }
+
+  function spawnConfetti(container, emoji){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var glyphs = [emoji, "✨", "⭐", "🎉"];
+    for (var i=0;i<16;i++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      p.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      var angle = Math.random()*Math.PI*2;
+      var dist = 60 + Math.random()*75;
+      var dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+      p.style.transform = "translate(-50%,-50%)";
+      container.appendChild(p);
+      var anim = p.animate([
+        { transform: "translate(-50%,-50%) translate(0,0) scale(.6) rotate(0deg)", opacity: 1 },
+        { transform: "translate(-50%,-50%) translate(" + dx + "px," + dy + "px) scale(1.15) rotate(" + (Math.random()*180-90) + "deg)", opacity: 0 }
+      ], { duration: 750+Math.random()*400, easing:"cubic-bezier(.2,.7,.3,1)" });
+      anim.onfinish = function(el){ return function(){ el.remove(); }; }(p);
+    }
+  }
+
+  function markChapterRead(n, evidenceDataUrl){
+    state.currentRoundRead[n] = true;
+    state.everRead[n] = true;
+    if (evidenceDataUrl) state.evidence[n] = evidenceDataUrl;
+    saveState();
+    render();
+
+    var ch = chapters[n-1];
+    praiseText.textContent = PRAISE[Math.floor(Math.random()*PRAISE.length)];
+    rewardEmoji.textContent = ch.emoji;
+    rewardTitle.textContent = "ได้ของสะสม: " + ch.reward;
+
+    if (n < 40){
+      var nextCh = chapters[n];
+      var challenge = CHALLENGES[Math.floor(Math.random()*CHALLENGES.length)];
+      nextChallengeText.textContent = "ชาเลนจ์บทต่อไป (อพยพ " + nextCh.n + "): " + challenge;
+    } else {
+      nextChallengeText.textContent = "เธออ่านพระธรรมอพยพครบทุกบทในรอบนี้แล้ว สุดยอดนักอ่านตัวจริง! 🏆";
+    }
+
+    evidenceZone.style.display = "none";
+    celebrate.classList.add("show");
+    undoBtn.style.display = "block";
+    spawnConfetti(celebrate, ch.emoji);
+
+    if (hasPendingRoundClaim()){
+      setTimeout(function(){ closeChapter(); openRoundModal(); }, 1400);
+    }
+  }
+
+  evidenceInput.addEventListener("change", function(){
+    var file = evidenceInput.files && evidenceInput.files[0];
+    if (!file || activeChapter == null) return;
+    var n = activeChapter;
+
+    verifyStatus.style.display = "flex";
+    verifyStatus.className = "verify-status";
+    verifyStatus.innerHTML = '<span class="spinner"></span><span>กำลังบันทึกรูปหลักฐาน...</span>';
+    evidencePreview.style.display = "none";
+
+    resizeImageFile(file, 480, 0.6).then(function(dataUrl){
+      evidencePreviewImg.src = dataUrl;
+      evidencePreview.style.display = "block";
+      pendingEvidenceDataUrl = dataUrl;
+      verifyStatus.className = "verify-status verify-ok";
+      verifyStatus.innerHTML = '<span>✅ แนบรูปหลักฐานเรียบร้อยแล้ว!</span>';
+      setTimeout(function(){ markChapterRead(n, pendingEvidenceDataUrl); }, 500);
+    }).catch(function(err){
+      console.error(err);
+      verifyStatus.className = "verify-status verify-fail";
+      verifyStatus.innerHTML = '<span>⚠️ แนบรูปไม่สำเร็จ ลองเลือกรูปใหม่อีกครั้งนะ</span>';
+    });
+  });
+
+  undoBtn.addEventListener("click", function(){
+    if (activeChapter == null) return;
+    var n = activeChapter;
+    state.currentRoundRead[n] = false;
+    saveState();
+    render();
+    openChapter(n);
+  });
+
+  document.getElementById("chapter-close").addEventListener("click", closeChapter);
+  chapterBackdrop.addEventListener("click", function(e){ if (e.target===chapterBackdrop) closeChapter(); });
+
+  /* ---------- Collection modal ---------- */
+  var collectionModal = document.getElementById("collection-modal");
+  var collectionGrid = document.getElementById("collection-grid");
+  var collectProgress = document.getElementById("collect-progress");
+  var cpNum = document.getElementById("cp-num");
+  var cpText = document.getElementById("cp-text");
+
+  function openCollection(){
+    var got = everReadCount();
+    cpNum.textContent = got + "/40";
+    if (got >= 40){
+      collectProgress.classList.add("full");
+      cpText.textContent = "🎉 เก็บของสะสมครบทั้ง 40 ชิ้นแล้ว! นำไปแลกรางวัลพิเศษกับครูผู้ติวได้เลย!";
+    } else {
+      collectProgress.classList.remove("full");
+      cpText.textContent = "เก็บของสะสมให้ครบ 40 ชิ้น เพื่อนำไปแลกรางวัลพิเศษจากครูผู้ติวได้เลย!";
+    }
+    collectionGrid.innerHTML = "";
+    chapters.forEach(function(ch){
+      var item = document.createElement("div");
+      var got2 = !!state.everRead[ch.n];
+      item.className = "cgrid-item" + (got2 ? " read" : "");
+      item.innerHTML = (got2 ? ch.emoji : "❔") + '<span class="cn">' + ch.n + '</span>';
+      item.title = got2 ? ch.reward : "ยังไม่ได้อ่านบทที่ " + ch.n;
+      collectionGrid.appendChild(item);
+    });
+    collectionModal.classList.add("show");
+  }
+  document.getElementById("open-collection").addEventListener("click", openCollection);
+  document.getElementById("collection-close").addEventListener("click", function(){ collectionModal.classList.remove("show"); });
+  collectionModal.addEventListener("click", function(e){ if (e.target===collectionModal) collectionModal.classList.remove("show"); });
+
+  /* ---------- Round complete modal ---------- */
+  var roundModal = document.getElementById("round-modal");
+  var roundTitleEl = document.getElementById("round-title");
+  var drawStage = document.getElementById("draw-stage");
+  var drawBtn = document.getElementById("draw-btn");
+  var claimRoundBtn = document.getElementById("claim-round-btn");
+  var drawTimer = null;
+
+  function openRoundModal(){
+    roundTitleEl.textContent = "เดินทางครบรอบที่ " + state.currentRound + " แล้ว!";
+    drawStage.innerHTML = '<div class="draw-placeholder">🎁 แตะปุ่มด้านล่างเพื่อสุ่มรางวัล</div>';
+    drawBtn.style.display = "inline-block";
+    drawBtn.disabled = false;
+    claimRoundBtn.style.display = "none";
+    pendingReward = null;
+    roundModal.classList.add("show");
+  }
+  function closeRoundModal(){ roundModal.classList.remove("show"); if (drawTimer) clearInterval(drawTimer); }
+
+  document.getElementById("claim-banner-btn").addEventListener("click", openRoundModal);
+  document.getElementById("round-close").addEventListener("click", closeRoundModal);
+
+  drawBtn.addEventListener("click", function(){
+    var tier = tierForRound(state.currentRound);
+    var pool = (rewardConfig && rewardConfig[tier] && rewardConfig[tier].length) ? rewardConfig[tier] : DEFAULT_REWARDS[tier];
+    if (!pool || !pool.length) pool = DEFAULT_REWARDS[tier];
+
+    drawBtn.disabled = true;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ticks = 0;
+    var maxTicks = reduceMotion ? 1 : 16;
+
+    function showTick(){
+      var pick = pool[Math.floor(Math.random()*pool.length)];
+      drawStage.innerHTML = '<div class="draw-text cycling">🎁 ' + pick + '</div>';
+      ticks++;
+      if (ticks >= maxTicks){
+        clearInterval(drawTimer);
+        var finalPick = pool[Math.floor(Math.random()*pool.length)];
+        pendingReward = finalPick;
+        drawStage.innerHTML = '<div class="draw-text">🎉 ' + finalPick + '</div>';
+        spawnConfetti(drawStage, "🎉");
+        drawBtn.style.display = "none";
+        claimRoundBtn.style.display = "block";
+      }
+    }
+    drawTimer = setInterval(showTick, 80);
+    showTick();
+  });
+
+  claimRoundBtn.addEventListener("click", function(){
+    if (!pendingReward) return;
+    state.history.push({ round: state.currentRound, reward: pendingReward, ts: Date.now() });
+    state.roundsCompleted += 1;
+    state.currentRound += 1;
+    state.currentRoundRead = {};
+    saveState();
+    closeRoundModal();
+    render();
+  });
+
+  /* ---------- History modal ---------- */
+  var historyModal = document.getElementById("history-modal");
+  var historyList = document.getElementById("history-list");
+  function formatDate(ts){
+    try{ return new Date(ts).toLocaleDateString("th-TH", { year:"numeric", month:"short", day:"numeric" }); }
+    catch(e){ return ""; }
+  }
+  function openHistory(){
+    historyList.innerHTML = "";
+    if (!state.history.length){
+      historyList.innerHTML = '<div class="history-empty">ยังไม่มีรอบที่อ่านจบ — อ่านให้ครบ 40 บทเพื่อปลดล็อกรางวัลแรก!</div>';
+    } else {
+      state.history.slice().reverse().forEach(function(h){
+        var row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML =
+          '<div class="history-round">รอบ<br/>' + h.round + '</div>' +
+          '<div class="history-text">🎁 ' + h.reward + '<div class="d">' + formatDate(h.ts) + '</div></div>';
+        historyList.appendChild(row);
+      });
+    }
+    historyModal.classList.add("show");
+  }
+  document.getElementById("open-history").addEventListener("click", openHistory);
+  document.getElementById("history-close").addEventListener("click", function(){ historyModal.classList.remove("show"); });
+  historyModal.addEventListener("click", function(e){ if (e.target===historyModal) historyModal.classList.remove("show"); });
+
+  /* ---------- Settings modal (teacher) ---------- */
+  var settingsModal = document.getElementById("settings-modal");
+  var settingsFields = document.getElementById("settings-fields");
+  var TIER_ORDER = ["1","2","3","4","5","legend"];
+
+  function openSettings(){
+    settingsFields.innerHTML = "";
+    var source = rewardConfig || DEFAULT_REWARDS;
+    TIER_ORDER.forEach(function(tier){
+      var field = document.createElement("div");
+      field.className = "settings-field";
+      var list = (source[tier] && source[tier].length) ? source[tier] : DEFAULT_REWARDS[tier];
+      field.innerHTML =
+        '<label>' + REWARD_TIER_LABELS[tier] + '</label>' +
+        '<textarea data-tier="' + tier + '">' + list.join("\n") + '</textarea>' +
+        '<div class="settings-hint">พิมพ์รางวัล 1 รายการต่อ 1 บรรทัด ระบบจะสุ่มเลือก 1 รายการให้ผู้อ่านเมื่ออ่านจบรอบนี้</div>';
+      settingsFields.appendChild(field);
+    });
+    settingsModal.classList.add("show");
+  }
+  document.getElementById("open-settings").addEventListener("click", openSettings);
+  document.getElementById("settings-cancel").addEventListener("click", function(){ settingsModal.classList.remove("show"); });
+  settingsModal.addEventListener("click", function(e){ if (e.target===settingsModal) settingsModal.classList.remove("show"); });
+
+  document.getElementById("settings-save").addEventListener("click", function(){
+    var newConfig = {};
+    var textareas = settingsFields.querySelectorAll("textarea");
+    textareas.forEach(function(ta){
+      var tier = ta.getAttribute("data-tier");
+      var lines = ta.value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+      newConfig[tier] = lines.length ? lines : DEFAULT_REWARDS[tier];
+    });
+    rewardConfig = newConfig;
+    try{ window.storage.set(REWARDS_KEY, JSON.stringify(rewardConfig), true); }
+    catch(e){ console.error("Reward config save failed", e); }
+    settingsModal.classList.remove("show");
+  });
+
+  /* ---------- Reset ---------- */
+  document.getElementById("reset-btn").addEventListener("click", function(){
+    if (window.confirm("ต้องการล้างข้อมูลทั้งหมดหรือไม่? ความคืบหน้า จำนวนรอบ รูปหลักฐาน และประวัติรางวัลของคุณจะถูกลบทั้งหมด")){
+      state = { currentRound: 1, currentRoundRead: {}, everRead: {}, evidence: {}, roundsCompleted: 0, history: [] };
+      saveState();
+      render();
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){
+      closeChapter();
+      collectionModal.classList.remove("show");
+      closeRoundModal();
+      historyModal.classList.remove("show");
+      settingsModal.classList.remove("show");
+    }
+  });
+
+  loadRewardConfig();
+  loadState();
+})();
+</script>
+</body>
+</html>
